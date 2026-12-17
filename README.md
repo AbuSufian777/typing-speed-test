@@ -31,3 +31,10 @@ Time taken: 8.5 seconds
 Words per minute: 63.53
 Accuracy: 100.0 %
 ```
+
+## Requirements
+
+- Python 3
+- No external dependencies — only the Python standard library is used
+
+

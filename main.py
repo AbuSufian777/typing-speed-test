@@ -11,6 +11,24 @@ sentences = [
 ]
 
 
+def calculate_wpm(typed, time_taken):
+    if time_taken <= 0:
+        time_taken = 1
+    words = len(typed.split())
+    return words / time_taken * 60
+
+
+def calculate_accuracy(sentence, typed):
+    if not sentence:
+        return 100.0 if not typed else 0.0
+    correct = 0
+    for i in range(min(len(sentence), len(typed))):
+        if typed[i] == sentence[i]:
+            correct += 1
+    total = max(len(sentence), len(typed))
+    return correct / total * 100
+
+
 def main():
     print("Typing Speed Test")
     print("Type the sentence below as fast as you can.\n")
@@ -25,18 +43,8 @@ def main():
     end = time.time()
 
     time_taken = end - start
-    if time_taken <= 0:
-        time_taken = 1  # just to avoid division by zero
-
-    words = len(typed.split())
-    wpm = words / time_taken * 60
-
-    # accuracy check, character by character
-    correct = 0
-    for i in range(min(len(sentence), len(typed))):
-        if typed[i] == sentence[i]:
-            correct += 1
-    accuracy = correct / len(sentence) * 100
+    wpm = calculate_wpm(typed, time_taken)
+    accuracy = calculate_accuracy(sentence, typed)
 
     print("\nTime taken:", round(time_taken, 2), "seconds")
     print("Words per minute:", round(wpm, 2))

@@ -1,4 +1,5 @@
 # typing speed test - chhoto ekta python project
+import math
 import random
 import time
 
@@ -12,10 +13,26 @@ sentences = [
 
 
 def calculate_wpm(typed, time_taken):
+    if not math.isfinite(time_taken):
+        return 0.0
     if time_taken <= 0:
         time_taken = 1
     words = len(typed.split())
     return words / time_taken * 60
+
+
+def calculate_net_wpm(sentence, typed, time_taken):
+    if not math.isfinite(time_taken):
+        return 0.0
+    if time_taken <= 0:
+        time_taken = 1
+    sentence_words = sentence.split()
+    typed_words = typed.split()
+    correct_words = 0
+    for i in range(min(len(sentence_words), len(typed_words))):
+        if typed_words[i] == sentence_words[i]:
+            correct_words += 1
+    return correct_words / time_taken * 60
 
 
 def calculate_accuracy(sentence, typed):
@@ -44,10 +61,12 @@ def main():
 
     time_taken = end - start
     wpm = calculate_wpm(typed, time_taken)
+    net_wpm = calculate_net_wpm(sentence, typed, time_taken)
     accuracy = calculate_accuracy(sentence, typed)
 
     print("\nTime taken:", round(time_taken, 2), "seconds")
     print("Words per minute:", round(wpm, 2))
+    print("Correct words per minute:", round(net_wpm, 2))
     print("Accuracy:", round(accuracy, 2), "%")
 
 

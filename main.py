@@ -1,4 +1,3 @@
-# typing speed test - chhoto ekta python project
 import math
 import random
 import time
@@ -12,8 +11,21 @@ sentences = [
 ]
 
 
-def calculate_wpm(typed, time_taken):
+def clean_time(time_taken):
+    if isinstance(time_taken, bool):
+        return None
+    if not isinstance(time_taken, (int, float)):
+        return None
     if not math.isfinite(time_taken):
+        return None
+    return time_taken
+
+
+def calculate_wpm(typed, time_taken):
+    if not isinstance(typed, str):
+        return 0.0
+    time_taken = clean_time(time_taken)
+    if time_taken is None:
         return 0.0
     if time_taken <= 0:
         time_taken = 1
@@ -22,7 +34,10 @@ def calculate_wpm(typed, time_taken):
 
 
 def calculate_net_wpm(sentence, typed, time_taken):
-    if not math.isfinite(time_taken):
+    if not isinstance(sentence, str) or not isinstance(typed, str):
+        return 0.0
+    time_taken = clean_time(time_taken)
+    if time_taken is None:
         return 0.0
     if time_taken <= 0:
         time_taken = 1
@@ -36,6 +51,8 @@ def calculate_net_wpm(sentence, typed, time_taken):
 
 
 def calculate_accuracy(sentence, typed):
+    if not isinstance(sentence, str) or not isinstance(typed, str):
+        return 0.0
     if not sentence:
         return 100.0 if not typed else 0.0
     correct = 0

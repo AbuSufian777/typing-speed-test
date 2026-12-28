@@ -26,6 +26,10 @@ class TypingSpeedTest(unittest.TestCase):
     def test_accuracy_extra_characters_lower_score(self):
         self.assertLess(calculate_accuracy("hello", "hello extra"), 100)
 
+    def test_bool_time_is_not_one_second(self):
+        self.assertEqual(calculate_wpm("one two", True), 0.0)
+        self.assertEqual(calculate_net_wpm("one two", "one two", True), 0.0)
+
     def test_accuracy_empty_typed(self):
         self.assertEqual(calculate_accuracy("hello", ""), 0)
 

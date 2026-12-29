@@ -27,10 +27,13 @@ def calculate_wpm(typed, time_taken):
     time_taken = clean_time(time_taken)
     if time_taken is None:
         return 0.0
-    if time_taken <= 0:
+    if time_taken < 0:
+        return 0.0
+    if time_taken == 0:
         time_taken = 1
     words = len(typed.split())
-    return words / time_taken * 60
+    result = words / time_taken * 60
+    return result if math.isfinite(result) else 0.0
 
 
 def calculate_net_wpm(sentence, typed, time_taken):
@@ -39,7 +42,9 @@ def calculate_net_wpm(sentence, typed, time_taken):
     time_taken = clean_time(time_taken)
     if time_taken is None:
         return 0.0
-    if time_taken <= 0:
+    if time_taken < 0:
+        return 0.0
+    if time_taken == 0:
         time_taken = 1
     sentence_words = sentence.split()
     typed_words = typed.split()
@@ -47,7 +52,8 @@ def calculate_net_wpm(sentence, typed, time_taken):
     for i in range(min(len(sentence_words), len(typed_words))):
         if typed_words[i] == sentence_words[i]:
             correct_words += 1
-    return correct_words / time_taken * 60
+    result = correct_words / time_taken * 60
+    return result if math.isfinite(result) else 0.0
 
 
 def calculate_accuracy(sentence, typed):
